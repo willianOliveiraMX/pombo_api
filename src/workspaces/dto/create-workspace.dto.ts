@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsInt, IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateWorkspaceDto {
   @IsString()
@@ -8,6 +8,7 @@ export class CreateWorkspaceDto {
   @IsString()
   description: string;
 
-  @IsString()
-  created_by: string;
+  @IsInt()
+  @IsNotEmpty()
+  created_by: number;
 }

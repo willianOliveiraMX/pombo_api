@@ -63,19 +63,15 @@ describe('Users controller test', () => {
 
   it('Should create a new user', async () => {
     const mockUserName = 'Jon super teste';
-    const mockCreatedUser = {
-      id: 2,
+    const createdUser = await usersController.create({
       name: mockUserName,
-      createdat: new Date(),
-      updatedat: null,
-      isvalid: true,
-    };
-    expect(
-      await usersController.create({
-        name: mockUserName,
-        createdat: '',
-      }),
-    ).toEqual(mockCreatedUser);
+    });
+
+    expect(createdUser.id).toEqual(2);
+    expect(createdUser.name).toEqual(mockUserName);
+    expect(createdUser.isvalid).toEqual(true);
+    expect(createdUser.updatedat).toEqual(null);
+    expect(createdUser.createdat).toBeInstanceOf(Date);
   });
 
   it('Should update a user', async () => {

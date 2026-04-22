@@ -1,4 +1,4 @@
-import { IsEmail, IsJSON, IsNotEmpty, IsString } from 'class-validator';
+import { IsEmail, IsInt, IsNotEmpty, IsObject, IsOptional, IsString } from 'class-validator';
 
 export class CreateContactDto {
   @IsString()
@@ -6,20 +6,22 @@ export class CreateContactDto {
   name: string;
 
   @IsString()
-  nick_name: string;
+  @IsOptional()
+  nick_name?: string;
 
   @IsEmail()
   @IsNotEmpty()
   email: string;
 
-  @IsJSON()
-  platforms: JSON;
+  @IsObject()
+  @IsOptional()
+  platforms?: Record<string, any>;
 
-  @IsString()
+  @IsInt()
   @IsNotEmpty()
-  created_by: string;
+  created_by: number;
 
-  @IsString()
+  @IsInt()
   @IsNotEmpty()
-  workspace_id: string;
+  workspace_id: number;
 }

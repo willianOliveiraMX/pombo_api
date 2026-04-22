@@ -1,16 +1,18 @@
-import { IsJSON, IsNotEmpty, IsString } from 'class-validator';
+import { IsInt, IsNotEmpty, IsObject, IsString } from 'class-validator';
 
 export class CreatePlatformDto {
   @IsString()
   @IsNotEmpty()
   name: string;
 
-  @IsJSON()
-  meta_info: JSON;
+  @IsObject()
+  meta_info: Record<string, any>;
 
-  @IsString()
-  created_by: string;
+  @IsInt()
+  @IsNotEmpty()
+  created_by: number;
 
-  @IsString()
-  workspace_id: string;
+  @IsInt()
+  @IsNotEmpty()
+  workspace_id: number;
 }

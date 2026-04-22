@@ -1,9 +1,11 @@
 import {
   Column,
   Entity,
-  OneToOne,
+  ManyToOne,
   PrimaryGeneratedColumn,
-  Timestamp,
+  CreateDateColumn,
+  UpdateDateColumn,
+  JoinColumn,
 } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
 import { Workspace } from '../../workspaces/entities/workspace.entity';
@@ -22,23 +24,23 @@ export class Contact {
   @Column({ type: 'varchar' })
   email: string;
 
-  @Column({ type: 'varchar', nullable: true })
-  platforms: JSON;
+  @Column({ type: 'json', nullable: true })
+  platforms: Record<string, any>;
 
-  @Column({ type: 'timestamp' })
-  createdat: Timestamp;
+  @CreateDateColumn({ type: 'timestamp' })
+  createdat: Date;
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  updatedat: Timestamp;
+  @UpdateDateColumn({ type: 'timestamp' })
+  updatedat: Date;
 
   @Column({ default: true })
   isvalid: boolean;
 
-  @Column()
-  @OneToOne(() => User, (User) => User.id)
+  @ManyToOne(() => User)
+  @JoinColumn({ name: 'created_by' })
   created_by: number;
 
-  @Column()
-  @OneToOne(() => Workspace, (Workspace) => Workspace.id)
+  @ManyToOne(() => Workspace)
+  @JoinColumn({ name: 'workspace_id' })
   workspace_id: number;
 }

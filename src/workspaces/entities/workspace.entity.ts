@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, JoinColumn } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
 
 @Entity('p_workspaces')
@@ -12,16 +12,16 @@ export class Workspace {
   @Column()
   description: string;
 
-  @Column({ type: 'timestamp' })
-  createdat: string;
+  @CreateDateColumn({ type: 'timestamp' })
+  createdat: Date;
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  updatedat: string;
+  @UpdateDateColumn({ type: 'timestamp' })
+  updatedat: Date;
 
   @Column({ default: true })
   isvalid: boolean;
 
-  @Column()
-  @OneToOne(() => User, (User) => User.id)
+  @ManyToOne(() => User)
+  @JoinColumn({ name: 'created_by' })
   created_by: number;
 }

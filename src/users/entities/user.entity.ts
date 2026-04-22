@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
 @Entity('p_users')
 export class User {
@@ -8,11 +8,11 @@ export class User {
   @Column()
   name: string;
 
-  @Column({ type: 'timestamp' })
-  createdat: string;
+  @CreateDateColumn({ type: 'timestamp' })
+  createdat: Date;
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  updatedat: string;
+  @UpdateDateColumn({ type: 'timestamp' })
+  updatedat: Date;
 
   @Column({ default: true })
   isvalid: boolean;

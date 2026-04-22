@@ -16,9 +16,8 @@ export class PlatformsService {
     return this.platformRepository.save({
       name: createPlatformDto.name,
       meta_info: createPlatformDto.meta_info,
-      created_by: parseInt(createPlatformDto.created_by),
-      workspace_id: parseInt(createPlatformDto.workspace_id),
-      createdat: new Date(),
+      created_by: createPlatformDto.created_by,
+      workspace_id: createPlatformDto.workspace_id,
     });
   }
 
@@ -33,14 +32,12 @@ export class PlatformsService {
   update(id: number, updatePlatformDto: UpdatePlatformDto) {
     return this.platformRepository.update(id, {
       name: updatePlatformDto.name,
-      updatedat: new Date(),
       isvalid: true,
     });
   }
 
   remove(id: number) {
     return this.platformRepository.update(id, {
-      updatedat: new Date(),
       isvalid: false,
     });
   }
