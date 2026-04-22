@@ -13,31 +13,32 @@ export class ContactsService {
   ) {}
 
   create(createContactDto: CreateContactDto) {
-    console.log(createContactDto);
     return this.contactRepository.save({
       name: createContactDto.name,
       nick_name: createContactDto.nick_name,
       email: createContactDto.email,
       platforms: createContactDto.platforms,
-      created_by: parseInt(createContactDto.created_by),
-      workspace_id: parseInt(createContactDto.workspace_id),
-      createdat: new Date(),
+      created_by: createContactDto.created_by,
+      workspace_id: createContactDto.workspace_id,
     });
   }
 
   findAll() {
-    return `This action returns all contacts`;
+    return this.contactRepository.find({ where: { isvalid: true } });
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} contact`;
+    return this.contactRepository.findOneBy({ id: id, isvalid: true });
   }
 
   update(id: number, updateContactDto: UpdateContactDto) {
-    return `This action updates a #${id} contact`;
+    return this.contactRepository.update(id, {
+      ...updateContactDto,
+      isvalid: true,
+    });
   }
 
   remove(id: number) {
-    return `This action removes a #${id} contact`;
+    return this.contactRepository.update(id, { isvalid: false });
   }
 }

@@ -6,7 +6,7 @@ dotenv.config();
 const dataBaseConfig: DataSourceOptions = {
   type: 'postgres',
   host: process.env.HOST_URL || 'localhost',
-  port: parseInt(process.env.PORT_DATABASE) || 5432,
+  port: parseInt(process.env.PORT_DATABASE || '5432'),
   username: process.env.USER_DATABASE || 'root',
   password: process.env.PASSWORD_DATABASE || '123',
   database: process.env.DATABASE_NAME || 'pombo_db',
